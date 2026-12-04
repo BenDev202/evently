@@ -1,29 +1,38 @@
-// EventHub database schema (Drizzle ORM, MySQL).
-//
-// One file per table group, named `<name>.schema.ts` (drizzle.config.ts picks up
-// src/db/schemas/*.schema.ts). Define tables with `mysqlTable` from
-// "drizzle-orm/mysql-core".
-//
-// Suggested tables (from the project brief):
-//   user.schema.ts          users (role, status, password hash)
-//   organizer.schema.ts     organizer profiles (name, contact, description, location, logo, status)
-//   category.schema.ts      event categories
-//   event.schema.ts         events (capacity, registration window, status, banner)
-//   staff.schema.ts         check-in staff assigned to events
-//   registration.schema.ts  registrations (unique active registration per user + event)
-//   ticket.schema.ts        tickets (unique unpredictable reference, status)
-//   checkin.schema.ts       check-in records
-//   audit.schema.ts         audit logs for important admin actions
-//
-// Reminders:
-//   - Use SHARED constants from src/shared/constants for roles and statuses.
-//   - MySQL has no `.returning()`: use `.$returningId()` on inserts or re-select the row.
-//   - Capacity and check-in must be enforced inside transactions (see README).
 
-// import * as userSchema from "./user.schema.js";
+import * as auditLogsSchema from "./audit-logs.schema.js";
+import * as categoriesSchema from "./categories.schema.js";
+import * as checkInsSchema from "./check-ins.schema.js";
+import * as eventStaffAssignmentsSchema from "./event-staff-assignments.schema.js";
+import * as eventsSchema from "./events.schema.js";
+import * as organizerProfilesSchema from "./organizer-profiles.schema.js";
+import * as platformSettingsSchema from "./platform-settings.schema.js";
+import * as registrationsSchema from "./registrations.schema.js";
+import * as ticketsSchema from "./tickets.schema.js";
+import * as usersSchema from "./users.schema.js";
+import * as verificationAttemptsSchema from "./verification-attempts.schema.js";
 
 export const schema = {
-  // ...userSchema,
+  ...auditLogsSchema,
+  ...categoriesSchema,
+  ...checkInsSchema,
+  ...eventStaffAssignmentsSchema,
+  ...eventsSchema,
+  ...organizerProfilesSchema,
+  ...platformSettingsSchema,
+  ...registrationsSchema,
+  ...ticketsSchema,
+  ...usersSchema,
+  ...verificationAttemptsSchema,
 };
 
-// export * from "./user.schema.js";
+export * from "./audit-logs.schema.js";
+export * from "./categories.schema.js";
+export * from "./check-ins.schema.js";
+export * from "./event-staff-assignments.schema.js";
+export * from "./events.schema.js";
+export * from "./organizer-profiles.schema.js";
+export * from "./platform-settings.schema.js";
+export * from "./registrations.schema.js";
+export * from "./tickets.schema.js";
+export * from "./users.schema.js";
+export * from "./verification-attempts.schema.js";
