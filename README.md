@@ -43,15 +43,14 @@ React · TypeScript · Tailwind CSS · Node.js · Express · MySQL · Prisma · 
 eventhub/
 ├── frontend/   → React app (see frontend/README.md)
 ├── backend/    → Express API (see backend/README.md)
-├── docs/       → SRS, ERD, API docs, test reports, designs
 └── README.md
 ```
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/<org-or-username>/eventhub.git
-cd eventhub
+git clone https://github.com/BenDev202/evently.git
+cd evently
 ```
 
 Then follow the setup guides:
@@ -68,8 +67,8 @@ Then follow the setup guides:
 
 ## Links
 
-- 🌐 Live app: `https://...`
-- ⚙️ API: `https://...`
+- 🌐 Live app: `http://127.0.0.1:5173`
+- ⚙️ API: `http://localhost:3000/api/documentation/`
 - 🎨 Figma: `https://www.figma.com/design/XrNw9EhvEFTfvStBbkQsiw/EventHub1?node-id=0-1&t=I7m7Mkgtioo8yHo9-1`
 
 ---

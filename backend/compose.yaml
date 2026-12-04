@@ -1,0 +1,49 @@
+services:
+  api:
+    build:
+      context: .
+    ports:
+      - "${SERVER_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "true"
+    env_file:
+      - .env.development
+    depends_on:
+      db:
+        condition: service_healthy
+    develop:
+      watch:
+        - path: ./package.json
+          action: rebuild
+        - path: ./package-lock.json
+          action: rebuild
+        - path: ./nodemon.json
+          action: rebuild
+        - path: ./src
+          target: /app/src
+          action: sync
+    # Sync local code changes with the container in real time (.:/app)
+    # The second line (/app/node_modules) keeps dependencies isolated
+    # so Docker's installed packages aren't replaced by an empty folder from the host.
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    env_file:
+      - .env.development
+    ports:
+      - "3306:3306"
+    volumes:
+      - eventhub_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  eventhub_db_data:
