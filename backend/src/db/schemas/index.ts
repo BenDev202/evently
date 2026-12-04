@@ -1,5 +1,6 @@
 
 import * as auditLogsSchema from "./audit-logs.schema.js";
+import * as authRefreshTokensSchema from "./auth-refresh-tokens.schema.js";
 import * as categoriesSchema from "./categories.schema.js";
 import * as checkInsSchema from "./check-ins.schema.js";
 import * as eventStaffAssignmentsSchema from "./event-staff-assignments.schema.js";
@@ -13,6 +14,7 @@ import * as verificationAttemptsSchema from "./verification-attempts.schema.js";
 
 export const schema = {
   ...auditLogsSchema,
+  ...authRefreshTokensSchema,
   ...categoriesSchema,
   ...checkInsSchema,
   ...eventStaffAssignmentsSchema,
@@ -26,6 +28,7 @@ export const schema = {
 };
 
 export * from "./audit-logs.schema.js";
+export * from "./auth-refresh-tokens.schema.js";
 export * from "./categories.schema.js";
 export * from "./check-ins.schema.js";
 export * from "./event-staff-assignments.schema.js";

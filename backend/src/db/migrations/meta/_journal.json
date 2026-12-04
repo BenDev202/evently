@@ -8,6 +8,13 @@
       "when": 1796388315515,
       "tag": "0000_white_medusa",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1796390142510,
+      "tag": "0001_complete_shockwave",
+      "breakpoints": true
     }
   ]
 }

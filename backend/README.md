@@ -32,6 +32,19 @@ npm run dev
 * Health check: `http://localhost:3000/health`
 * Swagger UI: `http://localhost:3000/api/documentation`
 
+### Authentication
+
+The authentication API is available at `/api/auth` and `/api/v1/auth`:
+
+* `POST /api/auth/register` and `POST /api/auth/login` return access and refresh tokens.
+* `POST /api/auth/refresh` exchanges a refresh token; the submitted token is invalidated.
+* `POST /api/auth/logout` revokes the submitted refresh token.
+* `POST /api/auth/change-password` and `GET /api/auth/me` require `Authorization: Bearer <accessToken>`.
+
+Registration creates attendee accounts only. Refresh-token hashes are stored in MySQL;
+configure separate `JWT_SECRET` and `JWT_REFRESH_SECRET` values in production.
+Access tokens default to 15 minutes and refresh tokens to 7 days.
+
 ### With Docker (API + MySQL)
 
 Set the host in `DATABASE_URL` to `db`, then:

@@ -1,12 +1,11 @@
 import { Router } from "express";
+import authRoutes from "@/modules/auth/auth.routes.js";
 
 const router = Router();
 
-// Mounted under /api/v1 (see app.ts).
-// Generate each module with: npm run gen:module <name>
-// Then register it here, for example:
-//
-// router.use("/auth", authRoutes);
+router.use("/auth", authRoutes);
+
+// Generate additional modules with: npm run gen:module <name>
 // router.use("/users", userRoutes);
 // router.use("/organizers", organizerRoutes);
 // router.use("/categories", categoryRoutes);
