@@ -7,6 +7,7 @@ import {
   varchar,
   datetime,
 } from "drizzle-orm/mysql-core";
+import { ROLES } from "../../shared/constants/roles.js";
 
 export const users = mysqlTable(
   "users",
@@ -16,12 +17,7 @@ export const users = mysqlTable(
     email: varchar("email", { length: 100 }).notNull(),
     phone: varchar("phone", { length: 20 }),
     password_hash: varchar("password_hash", { length: 255 }).notNull(),
-    role: mysqlEnum("role", [
-      "ATTENDEE",
-      "ORGANIZER",
-      "CHECKIN_STAFF",
-      "ADMIN",
-    ]).notNull(),
+    role: mysqlEnum("role", ROLES).notNull(),
     status: mysqlEnum("status", ["ACTIVE", "SUSPENDED"]).default("ACTIVE"),
     last_login_at: datetime("last_login_at"),
     created_at: datetime("created_at").default(sql`CURRENT_TIMESTAMP`),

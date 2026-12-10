@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 
 import routes from "@/app_routes.js";
+import authRoutes from "@/modules/auth/auth.routes.js";
 import { errorHandler } from "@/middlewares/error.middleware.js";
 import { corsOptions } from '@/config/cors.js';
 import { specs, swaggerUi } from '@/config/swagger-doc.js';
@@ -16,6 +17,7 @@ app.use(helmet());
 
 // Routes
 app.use("/api/v1", routes);
+app.use("/api/auth", authRoutes);
 
 
 // Healthcheck

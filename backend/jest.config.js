@@ -1,6 +1,7 @@
 export default {
     preset: 'ts-jest/presets/default-esm',
     testEnvironment: 'node',
+    setupFiles: ['<rootDir>/src/test-setup.ts'],
     rootDir: '.',
     roots: ['<rootDir>/src', '<rootDir>/__tests__'],
     modulePaths: ['<rootDir>/src'],

@@ -35,8 +35,18 @@ export const AUTH_ERRORS = {
     },
     ACCOUNT_SUSPENDED: {
         code: 'ACCOUNT_SUSPENDED',
-        message: 'This account is suspended or not yet approved.',
+        message: 'This account is suspended.',
         httpStatus: 403,
+    },
+    INVALID_REFRESH_TOKEN: {
+        code: 'INVALID_REFRESH_TOKEN',
+        message: 'Refresh token is invalid or expired.',
+        httpStatus: 401,
+    },
+    INVALID_CURRENT_PASSWORD: {
+        code: 'INVALID_CURRENT_PASSWORD',
+        message: 'Current password is incorrect.',
+        httpStatus: 401,
     },
 } as const satisfies Record<string, ErrorDefinition>;
 
@@ -68,6 +78,21 @@ export const VALIDATION_ERRORS = {
         code: 'CONFLICT',
         message: 'The request conflicts with the current state of the resource.',
         httpStatus: 409,
+    },
+    EMAIL_ALREADY_REGISTERED: {
+        code: 'EMAIL_ALREADY_REGISTERED',
+        message: 'An account with this email already exists.',
+        httpStatus: 409,
+    },
+    PASSWORD_UNCHANGED: {
+        code: 'PASSWORD_UNCHANGED',
+        message: 'The new password must be different from the current password.',
+        httpStatus: 400,
+    },
+    RATE_LIMIT_EXCEEDED: {
+        code: 'RATE_LIMIT_EXCEEDED',
+        message: 'Too many login attempts. Please try again later.',
+        httpStatus: 429,
     },
 } as const satisfies Record<string, ErrorDefinition>;
 

@@ -20,6 +20,15 @@ const options: swaggerJsdoc.Options = {
                 description: 'Development server',
             },
         ],
+        components: {
+            securitySchemes: {
+                bearerAuth: {
+                    type: "http",
+                    scheme: "bearer",
+                    bearerFormat: "JWT",
+                },
+            },
+        },
     },
     // Document endpoints with @swagger JSDoc comments inside each module's routes file
     apis: ['./src/modules/**/*.routes.ts'],

@@ -1,34 +1,77 @@
 import { z } from "zod";
+import { ROLES, type Role } from "../../shared/constants/roles.js";
 
-/**
- * 1. INPUT SCHEMAS (For the Controller)
- * Use these to validate 'req.body' before it hits your service.
- */
-export const CreateAuthSchema = z.object({
-    name: z.string().min(1, "Name is required"),
-    description: z.string().optional(),
-    status: z.enum(["active", "inactive"]).default("active"),
-});
+const passwordSchema = z
+  .string()
+  .min(12, "Password must be at least 12 characters")
+  .max(128, "Password must be no more than 128 characters")
+  .refine(
+    (password) => Buffer.byteLength(password, "utf8") <= 72,
+    "Password must be no more than 72 UTF-8 bytes",
+  );
+const existingPasswordSchema = z
+  .string()
+  .min(1)
+  .max(128)
+  .refine(
+    (password) => Buffer.byteLength(password, "utf8") <= 72,
+    "Password must be no more than 72 UTF-8 bytes",
+  );
 
-// Partial allows users to send only the fields they want to change
-export const UpdateAuthSchema = CreateAuthSchema.partial();
+export const registerSchema = z
+  .object({
+    name: z.string().trim().min(1).max(100),
+    email: z.string().trim().email().max(100).transform((email) => email.toLowerCase()),
+    password: passwordSchema,
+  })
+  .strict();
 
-/**
- * 2. TYPES (For the Service and Repo)
- * These are the TypeScript definitions inferred from the schemas.
- */
-export type CreateAuthInput = z.infer<typeof CreateAuthSchema>;
-export type UpdateAuthInput = z.infer<typeof UpdateAuthSchema>;
+export const loginSchema = z
+  .object({
+    email: z.string().trim().email().max(100).transform((email) => email.toLowerCase()),
+    password: existingPasswordSchema,
+  })
+  .strict();
 
-/**
- * 3. RESPONSE INTERFACE
- * Define what a record looks like when it comes OUT of the DB.
- */
-export interface AuthRecord {
-    id: string;
-    name: string;
-    description?: string | null;
-    status: string;
-    createdAt: Date;
-    updatedAt: Date;
+export const refreshTokenSchema = z
+  .object({ refreshToken: z.string().min(1).max(4096) })
+  .strict();
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: existingPasswordSchema,
+    newPassword: passwordSchema,
+  })
+  .strict();
+
+export type RegisterInput = z.infer<typeof registerSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+export interface PublicUser {
+  id: number;
+  fullName: string;
+  email: string;
+  role: Role;
+  status: "ACTIVE" | "SUSPENDED" | null;
 }
+
+export type AuthenticatedUser = PublicUser;
+
+export interface AuthTokens {
+  accessToken: string;
+  refreshToken: string;
+  tokenType: "Bearer";
+  expiresIn: number;
+}
+
+export interface AuthResponse {
+  user: PublicUser;
+  tokens: AuthTokens;
+}
+
+export interface VerifiedRefreshToken {
+  userId: number;
+}
+
+export { ROLES };

@@ -55,7 +55,15 @@ const envSchema = z.object({
     JWT_SECRET: z
         .string()
         .min(32, "JWT_SECRET must be at least 32 characters long"),
-    JWT_EXPIRES_IN: z.string().default("1d"),
+    JWT_EXPIRES_IN: z.string().regex(/^[1-9]\d*[smhd]$/).default("15m"),
+    JWT_REFRESH_SECRET: z
+        .string()
+        .min(32, "JWT_REFRESH_SECRET must be at least 32 characters long")
+        .optional(),
+    JWT_REFRESH_EXPIRES_IN: z
+        .string()
+        .regex(/^[1-9]\d*[smhd]$/)
+        .default("7d"),
 
     // --- CORS ---
     // Transforms comma-separated strings into arrays, handles undefined/empty strings
@@ -103,6 +111,14 @@ const envSchema = z.object({
                     .filter(Boolean)
                 : ["http://localhost:3000", "http://127.0.0.1:3000"]
         ),
+}).superRefine((values, ctx) => {
+    if (values.NODE_ENV === "production" && !values.JWT_REFRESH_SECRET) {
+        ctx.addIssue({
+            code: "custom",
+            path: ["JWT_REFRESH_SECRET"],
+            message: "JWT_REFRESH_SECRET is required in production",
+        });
+    }
 });
 
 // Validate process.env against the schema
@@ -173,6 +189,8 @@ export const config = {
     jwt: {
         secret: env.JWT_SECRET,
         expiresIn: env.JWT_EXPIRES_IN,
+        refreshSecret: env.JWT_REFRESH_SECRET ?? env.JWT_SECRET,
+        refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
     },
 
     corsOrigins: determineCorsOrigins(),
